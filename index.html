@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HBD ZAFEER (ACELL)! 🧸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        
+        body, html {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background: #e0f7fa;
+        }
+
+        #mainWorld {
+            position: relative;
+            width: 100%; height: 100%;
+            background: linear-gradient(to bottom, #81d4fa, #e1f5fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 1s;
+        }
+
+        #startScreen {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .play-btn {
+            font-size: 80px;
+            cursor: pointer;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        /* Konten Utama */
+        .content {
+            position: relative;
+            z-index: 100;
+            text-align: center;
+            display: none;
+            width: 90%;
+            max-width: 400px;
+            animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            color: #f44336;
+            text-shadow: 2px 2px 0 #fff;
+            animation: rainbow 3s infinite;
+        }
+
+        @keyframes rainbow {
+            0% { color: #f44336; }
+            33% { color: #4caf50; }
+            66% { color: #2196f3; }
+            100% { color: #f44336; }
+        }
+
+        .name {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: #2196f3;
+            text-shadow: 3px 3px 0 #fff;
+            display: block;
+            margin: 5px 0;
+        }
+
+        .age-badge {
+            background: #ffeb3b;
+            color: #f44336;
+            font-size: 1.5rem;
+            padding: 5px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 4px 0 #fbc02d;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Kotak Ucapan Doa */
+        .wish-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 20px;
+            border: 3px dashed #ff8aab;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            color: #1565c0;
+            line-height: 1.6;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .wish-card b {
+            color: #d32f2f;
+        }
+
+        /* Kartun Bergerak */
+        .cartoon {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+            font-size: 50px;
+            animation: floatCartoon 7s linear forwards;
+        }
+
+        @keyframes floatCartoon {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        .grass {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40px;
+            background: #4caf50;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="birthdayMusic" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="startScreen" onclick="startShow()">
+        <div class="play-btn">🎁</div>
+        <h2 style="color: #2196f3; margin-top: 20px;">Ketuk Kado Untuk ACELL!</h2>
+    </div>
+
+    <div id="mainWorld">
+        <div class="content" id="uiContent">
+            <h1 class="title">HAPPY BIRTHDAY</h1>
+            <span class="name">MUHAMMAD ZAFEER ARCELIO</span>
+            <div class="age-badge">2 TAHUN</div>
+            
+            <div class="wish-card">
+                <p>
+                    <b>Barakallah fii umrik, Zafeer.</b> Di hari ulang tahunmu yang ke-2 ini, doa Ayah dan Bunda selalu menyertaimu. 
+                    Semoga Allah SWT senantiasa menjagamu, memberikan kesehatan, kecerdasan, dan menjadikanmu anak yang saleh, 
+                    rendah hati, serta taat kepada agama. <br><b>Amin ya Rabbal Alamin. 💖</b>
+                </p>
+                <p style="font-size: 0.8rem; margin-top: 10px; color: #455a64;">24 APRIL 2024</p>
+            </div>
+        </div>
+        <div class="grass"></div>
+    </div>
+
+    <script>
+        let isActive = false;
+        const cartoons = ['🦁', '🐯', '🐘', '🦒', '🚗', '🚀', '🚁', '🧸', '🍦', '🎈', '🦖', '🐶', '🍰', '🍪', '🌈', '🚲'];
+
+        function spawnCartoon() {
+            if(!isActive) return;
+            const item = document.createElement('div');
+            item.className = 'cartoon';
+            item.innerHTML = cartoons[Math.floor(Math.random() * cartoons.length)];
+            item.style.left = Math.random() * 90 + 'vw';
+            item.style.bottom = '-100px';
+            const duration = Math.random() * 3 + 5;
+            item.style.animationDuration = duration + 's';
+            item.style.fontSize = Math.random() * 30 + 40 + 'px';
+            document.getElementById('mainWorld').appendChild(item);
+            setTimeout(() => item.remove(), duration * 1000);
+        }
+
+        function startShow() {
+            isActive = true;
+            const music = document.getElementById('birthdayMusic');
+            music.play().catch(e => console.log("Audio auto-play dicegah browser"));
+
+            document.getElementById('startScreen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('startScreen').style.display = 'none';
+                document.getElementById('uiContent').style.display = 'block';
+                
+                // Munculkan kartun ramai secara terus-menerus
+                setInterval(spawnCartoon, 400); 
+
+                // Ledakan kartun di awal
+                for(let i=0; i<12; i++) {
+                    setTimeout(spawnCartoon, i * 200);
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>
